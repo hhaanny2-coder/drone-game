@@ -1,6 +1,7 @@
-// Offline shell for the drone game: the whole game is a couple of files, so it is
-// precached on install and served cache-first afterwards.
-const CACHE = 'drone-v2';
+// Offline shell for the drone game. The page itself is fetched network-first so a
+// new version lands the next time the app is opened with a connection; the
+// hashed assets and icons are precached and served cache-first.
+const CACHE = 'drone-v3';
 const SHELL = ["./", "./assets/index-DGlG17yi.js", "./assets/index-hl98e-oH.css", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {
@@ -21,6 +22,22 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const request = event.request;
     if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+
+    // The HTML shell goes to the network first, so an installed copy picks up a new
+    // build on the next open; offline it falls back to the cached copy.
+    if (request.mode === 'navigate') {
+        event.respondWith(
+            fetch(request)
+                .then((response) => {
+                    const copy = response.clone();
+                    caches.open(CACHE).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+                    return response;
+                })
+                .catch(() => caches.match(request).then((hit) => hit || caches.match('./index.html'))),
+        );
+        return;
+    }
+
     event.respondWith(
         caches.match(request).then((hit) => {
             if (hit) return hit;
