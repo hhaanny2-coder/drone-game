@@ -12,15 +12,37 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="درون" />
     <title>درون فوق الأرض الخضراء</title>
-    <script type="module" crossorigin src="./assets/index-BqVtWT8r.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ClEVOtiW.css">
+    <script type="module" crossorigin src="./assets/index-BA40p8zW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-dP7IIxmH.css">
   </head>
   <body>
     <div id="root"></div>
     <script>
+      // The installed app picks up a new build on its own: the worker checks for a
+      // fresh sw.js every time the page loads or comes back to the foreground, and
+      // the new worker takes over at once, so the page reloads into the new build
+      // exactly once. No uninstall, no manual cache clearing.
       if ('serviceWorker' in navigator) {
+        var controlled = !!navigator.serviceWorker.controller;
+        var reloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!controlled) { controlled = true; return; }
+          if (reloaded) return;
+          reloaded = true;
+          window.location.reload();
+        });
+        var check = function () {
+          navigator.serviceWorker.getRegistration().then(function (reg) {
+            if (reg) reg.update().catch(function () {});
+          }).catch(function () {});
+        };
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+            .then(function (reg) { reg.update().catch(function () {}); })
+            .catch(function () {});
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') check();
         });
       }
     </script>
