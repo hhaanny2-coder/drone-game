@@ -1,8 +1,8 @@
 // Offline shell for the drone game. The page itself is fetched network-first so a
 // new version lands the next time the app is opened with a connection; the
 // hashed assets and icons are precached and served cache-first.
-const CACHE = 'drone-v4';
-const SHELL = ["./assets/index-BqVtWT8r.js", "./assets/index-ClEVOtiW.css", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./index.html", "./manifest.webmanifest"];
+const CACHE = 'drone-v5';
+const SHELL = ["./assets/index-BA40p8zW.js", "./assets/index-dP7IIxmH.css", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
