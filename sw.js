@@ -51,3 +51,5 @@ self.addEventListener('fetch', (event) => {
         }),
     );
 });
+
+// update-path test marker 1
