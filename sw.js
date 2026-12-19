@@ -2,7 +2,7 @@
 // new version lands the next time the app is opened with a connection; the
 // hashed assets and icons are precached and served cache-first.
 const CACHE = 'drone-v3';
-const SHELL = ["./", "./assets/index-DGlG17yi.js", "./assets/index-hl98e-oH.css", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./index.html", "./manifest.webmanifest"];
+const SHELL = ["./", "./assets/index-Blm8byoX.css", "./assets/index-CqH0PYP_.js", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
