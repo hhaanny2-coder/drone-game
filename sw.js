@@ -1,7 +1,7 @@
 // Offline shell for the drone game: the whole game is a couple of files, so it is
 // precached on install and served cache-first afterwards.
-const CACHE = 'drone-v1';
-const SHELL = ["./", "./assets/index-CJ9RtodC.css", "./assets/index-DMzumIeL.js", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./index.html", "./manifest.webmanifest"];
+const CACHE = 'drone-v2';
+const SHELL = ["./", "./assets/index-BjnRbzgH.css", "./assets/index-BzXR22oK.js", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
