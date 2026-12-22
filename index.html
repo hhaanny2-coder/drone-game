@@ -13,10 +13,39 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="درون" />
     <title>درون فوق الأرض الخضراء</title>
-    <script type="module" crossorigin src="./assets/index-BmYOi7Dl.js"></script>
+    <style>
+      /* Shown before the bundle is parsed, so opening the game is never a white screen. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #12351f;
+        color: #e8f3e4;
+        font: 600 15px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        transition: opacity 0.35s ease;
+      }
+      #boot.boot-out { opacity: 0; pointer-events: none; }
+      #boot .ring {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 3px solid rgba(232, 243, 228, 0.22);
+        border-top-color: #8fd0bd;
+        animation: bootspin 0.8s linear infinite;
+      }
+      #boot .t { opacity: 0.85; }
+      @keyframes bootspin { to { transform: rotate(360deg); } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BNbZX_eI.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BnIW9LAa.css">
   </head>
   <body>
+    <div id="boot"><div class="ring"></div><div class="t">بيتحمّل…</div></div>
     <div id="root"></div>
     <script>
       // The installed app picks up a new build on its own: the worker checks for a
